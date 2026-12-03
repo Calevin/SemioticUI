@@ -1,29 +1,66 @@
 ---
-// Pagina "Introduction" (005-RF-09, 005-RF-13): raiz del sitio
+// Pagina "Introduction" (005-RF-09, 005-RF-13, 007-RF-05 a 007-RF-07): raiz del sitio
 import DocsLayout from '../layouts/DocsLayout.astro';
+import pkg from '../../../package.json';
+import { getSiteMetrics } from '../catalog/metrics.js';
+
+const metrics = getSiteMetrics();
 ---
 
 <DocsLayout pageName="Introduction" currentPath="/">
-  <h1>Introduction</h1>
-  <p class="doc-intro">
-    Semiotic UI is a framework-agnostic Neo-Brutalist UI kit. Its visual language follows Ron Cobb's Semiotic Standard:
-    hard borders, zero radius, offset shadows, monospace technical codes and a strict palette of state colors, so an
-    interface reads like the control panel of an industrial ship.
-  </p>
-  <p>
-    Components are plain CSS classes with the <span class="sm-code-tag">sm-</span> prefix and native Web Components
-    configured only with HTML attributes, so the same markup works in static HTML, server templates and any framework.
-  </p>
-  <h2>Consumption channels</h2>
-  <ul class="doc-channels">
-    <li>
-      <strong>Applications with a bundler</strong> (Vite, Astro, React): install the package from npm and import the library
-      and its stylesheet as ES modules.
-    </li>
-    <li>
-      <strong>Applications with a classic script</strong> (static HTML, Thymeleaf, HTMX): load the compiled stylesheet and
-      the UMD script from a CDN or from your own server.
-    </li>
-  </ul>
-  <p>Continue with the <a href="/installation/">Installation</a> guide.</p>
+  <section class="doc-hero" data-doc-hero>
+    <div class="doc-hero-tags">
+      <span class="sm-code-tag">SPEC_SHEET: 00-UI-KIT</span>
+      <span class="sm-code-tag">[SYSTEM: NOMINAL]</span>
+      <span class="sm-code-tag">[REV: V{pkg.version}]</span>
+    </div>
+    <div class="doc-hero-grid">
+      <div class="doc-hero-copy">
+        <h1 class="doc-hero-title">Introduction</h1>
+        <p class="doc-intro">
+          Semiotic UI is a framework-agnostic Neo-Brutalist UI kit. Its visual language follows Ron Cobb's Semiotic Standard:
+          hard borders, zero radius, offset shadows, monospace technical codes and a strict palette of state colors, so an
+          interface reads like the control panel of an industrial ship.
+        </p>
+      </div>
+      <div class="doc-metrics" data-doc-metrics>
+        {
+          metrics.map((metric) => (
+            <article class="sm-card sm-card--compact doc-metric-card">
+              <div class="sm-card-body">
+                <span class="doc-metric-label">{metric.label}</span>
+                <strong class="doc-metric-value">{metric.value}</strong>
+                <span class="doc-metric-detail">{metric.detail}</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="doc-section-header">
+      <div class="doc-section-heading">
+        <span class="doc-section-marker" aria-hidden="true"></span>
+        <h2>Consumption channels</h2>
+      </div>
+      <span class="doc-section-module">[MODULE: DISTRIBUTION]</span>
+    </div>
+    <p>
+      Components are plain CSS classes with the <span class="sm-code-tag">sm-</span> prefix and native Web Components
+      configured only with HTML attributes, so the same markup works in static HTML, server templates and any framework.
+    </p>
+    <ul class="doc-channels">
+      <li>
+        <strong>Applications with a bundler</strong> (Vite, Astro, React): install the package from npm and import the library
+        and its stylesheet as ES modules.
+      </li>
+      <li>
+        <strong>Applications with a classic script</strong> (static HTML, Thymeleaf, HTMX): load the compiled stylesheet and
+        the UMD script from a CDN or from your own server.
+      </li>
+    </ul>
+    <p>Continue with the <a href="/installation/">Installation</a> guide.</p>
+  </section>
 </DocsLayout>

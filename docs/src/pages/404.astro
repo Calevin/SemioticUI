@@ -1,10 +1,18 @@
 ---
-// Pagina de "no encontrado" (005-RF-24): mismo layout y ningun item activo
+// Pagina de "no encontrado" (005-RF-24, 007-RF-13): alerta tecnica de archivo y ningun item activo
 import DocsLayout from '../layouts/DocsLayout.astro';
 ---
 
 <DocsLayout pageName="Not found" currentPath={null}>
-  <h1>Not found</h1>
-  <p class="doc-lead">The page you requested does not exist in this documentation.</p>
-  <p>Use the navigation or go back to the <a href="/">Introduction</a>.</p>
+  <article class="sm-card sm-card--danger doc-not-found">
+    <header class="sm-card-header">
+      <span class="sm-card-title">ARCHIVE // 404_ERROR</span>
+      <span class="sm-code-tag">ERR-404</span>
+    </header>
+    <div class="sm-card-body">
+      <h1>Not found</h1>
+      <p class="doc-lead">The page you requested does not exist in this documentation.</p>
+      <p>Use the navigation or go back to the <a href="/">Introduction</a>.</p>
+    </div>
+  </article>
 </DocsLayout>

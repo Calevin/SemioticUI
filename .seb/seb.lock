@@ -35,6 +35,12 @@
       "verifier_hash": "ea641004e0223ca6b13d312775e3ac2914d90b37ae542b5ebca6dfc347dc0701",
       "verified": true,
       "commit_hash": "e9544bb"
+    },
+    "007_refactor_visual_sitio_docs": {
+      "spec_hash": "e080170d4af382430f666a9673fdd304da3af2072158a12c64aa4e047128c088",
+      "verifier_hash": "d739594aad7a49625155d69884d02d0e9dfe26a1ef5ad1c4f5da0dab7616a348",
+      "verified": true,
+      "commit_hash": "d127f58"
     }
   }
 }

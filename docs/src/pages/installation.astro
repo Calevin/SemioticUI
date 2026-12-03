@@ -1,5 +1,5 @@
 ---
-// Pagina "Installation" (005-RF-14, 005-RF-15): nombres, especificadores y version salen de package.json
+// Pagina "Installation" (005-RF-14, 005-RF-15, 007-RF-07, 007-RF-08): nombres, especificadores y version desde package.json
 import DocsLayout from '../layouts/DocsLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import pkg from '../../../package.json';
@@ -13,21 +13,33 @@ const cdnBase = `https://cdn.jsdelivr.net/npm/${pkg.name}@${pkg.version}`;
 
 const steps = [
   {
+    codeId: 'STEP-01',
+    format: 'CLI / NPM',
+    tag: 'REGISTRY',
     title: 'Install the package',
     text: `Add ${pkg.name} to your project from the npm registry.`,
     code: `npm install ${pkg.name}`,
   },
   {
+    codeId: 'STEP-02',
+    format: 'ESM / BUNDLER',
+    tag: 'VITE / ASTRO / REACT',
     title: 'Import it from a bundler application',
     text: 'Import the library once in your entry module to register the Web Components, and import the compiled stylesheet.',
     code: [importStatement(SCRIPT_SPECIFIER), importStatement(CSS_SPECIFIER)].join('\n'),
   },
   {
+    codeId: 'STEP-03',
+    format: 'HTML / CDN',
+    tag: 'UMD + CSS',
     title: 'Or load it with classic tags from a CDN',
     text: `Without a bundler, link the stylesheet and the UMD script of version ${pkg.version}. The script registers the components on load; serve the same files from your own server if you prefer.`,
     code: [`<link rel="stylesheet" href="${cdnBase}/${cssArtifact}">`, `<script src="${cdnBase}/${umdArtifact}"></script>`].join('\n'),
   },
   {
+    codeId: 'STEP-04',
+    format: 'HTML / MARKUP',
+    tag: 'USAGE',
     title: 'Use the components',
     text: 'Write plain markup with the library classes and elements. Every component page shows its code for HTML, Thymeleaf and React.',
     code: [
@@ -41,15 +53,30 @@ const steps = [
 ---
 
 <DocsLayout pageName="Installation" currentPath="/installation/">
-  <h1>Installation</h1>
+  <div class="doc-section-header">
+    <div class="doc-section-heading">
+      <span class="doc-section-marker" aria-hidden="true"></span>
+      <h1>Installation</h1>
+    </div>
+    <span class="doc-section-module">[MODULE: INSTALL_GUIDE]</span>
+  </div>
   <p class="doc-lead">Step by step guide to consume {pkg.name} {pkg.version} from an application.</p>
   <ol class="doc-steps">
     {
       steps.map((step) => (
-        <li>
-          <p class="doc-step-title">{step.title}</p>
+        <li class="doc-step-card">
+          <div class="doc-step-header">
+            <span class="sm-code-tag">{step.codeId}</span>
+            <p class="doc-step-title">{step.title}</p>
+          </div>
           <p>{step.text}</p>
-          <CodeBlock code={step.code} />
+          <figure class="doc-code">
+            <figcaption class="doc-code-caption">
+              <span>{step.format}</span>
+              <span class="sm-code-tag">{step.tag}</span>
+            </figcaption>
+            <CodeBlock code={step.code} />
+          </figure>
         </li>
       ))
     }

@@ -1,6 +1,12 @@
 ---
-// Cabecera del sitio (005-RF-02, 005-RF-10): la version sale de package.json en la compilacion
+// Cabecera industrial del sitio (005-RF-02, 005-RF-10, 007-RF-03): version desde package.json
 import pkg from '../../../package.json';
+
+interface Props {
+  pageName: string;
+}
+
+const { pageName } = Astro.props;
 ---
 
 <header class="doc-header">
@@ -8,5 +14,10 @@ import pkg from '../../../package.json';
     <span class="sm-code-tag">DOC-00 // V{pkg.version}</span>
     <p class="doc-brand">SEMIOTIC UI SYSTEM</p>
   </div>
-  <button id="theme-toggle" class="sm-btn sm-btn--primary sm-btn--sm" type="button">Toggle Theme</button>
+  <div class="doc-header-location" data-doc-location>
+    <span>{pageName.toUpperCase()} // SPEC_KERNEL</span>
+  </div>
+  <div class="doc-header-actions">
+    <button id="theme-toggle" class="sm-btn sm-btn--primary sm-btn--sm" type="button">Toggle Theme</button>
+  </div>
 </header>

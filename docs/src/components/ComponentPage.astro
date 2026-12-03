@@ -1,7 +1,7 @@
 ---
-// Plantilla de ficha de componente (005-RF-16 a 005-RF-21). Orden de secciones fijo: title, description,
-// preview, code y variants (solo si hay variantes, 005-RF-19). Preview y snippet HTML salen de la misma
-// cadena: set:html la renderiza y CodeBlock la muestra escapada (005-RF-20, 005-RF-21).
+// Plantilla de ficha de componente (005-RF-16 a 005-RF-21, 007-RF-09 a 007-RF-11). Orden de secciones fijo:
+// title, description, preview, code y variants (solo si hay variantes, 005-RF-19). Preview y snippet HTML
+// salen de la misma cadena: set:html la renderiza y CodeBlock la muestra escapada (005-RF-20, 005-RF-21).
 import CodeBlock from './CodeBlock.astro';
 
 interface Variant {
@@ -35,18 +35,39 @@ const variantLabel = (id: string) =>
 ---
 
 <article class="doc-component" data-piece={entry.piece}>
-  <h1 data-doc-section="title">{entry.name}</h1>
+  <div class="doc-component-head">
+    <h1 data-doc-section="title">{entry.name}</h1>
+    <span class="sm-code-tag">{entry.piece}</span>
+  </div>
   <div data-doc-section="description" class="doc-description">
     <p data-doc-part="what">{entry.what}</p>
     <p data-doc-part="when" class="doc-lead">{entry.when}</p>
   </div>
   <section data-doc-section="preview" aria-labelledby="preview-title" class="doc-section">
-    <h2 id="preview-title">Preview</h2>
-    <div class="doc-preview" set:html={entry.preview.html} />
+    <div class="doc-section-header">
+      <div class="doc-section-heading">
+        <span class="doc-section-marker" aria-hidden="true"></span>
+        <h2 id="preview-title">Preview</h2>
+      </div>
+      <span class="doc-section-module">[SPECIMEN: PRIMARY]</span>
+    </div>
+    <div class="doc-specimen" data-doc-specimen>
+      <div class="doc-specimen-bar">
+        <span>LIVE_SPECIMEN</span>
+        <span class="sm-code-tag">{entry.piece}</span>
+      </div>
+      <div class="doc-preview" set:html={entry.preview.html} />
+    </div>
     <slot name="controls" />
   </section>
   <section data-doc-section="code" aria-labelledby="code-title" class="doc-section">
-    <h2 id="code-title">Code</h2>
+    <div class="doc-section-header">
+      <div class="doc-section-heading">
+        <span class="doc-section-marker" aria-hidden="true"></span>
+        <h2 id="code-title">Code</h2>
+      </div>
+      <span class="doc-section-module">[MODULE: SNIPPETS]</span>
+    </div>
     {
       formats.map((format) => (
         <figure class="doc-code" data-format={format.id}>
@@ -62,15 +83,29 @@ const variantLabel = (id: string) =>
   {
     entry.variants.length > 0 && (
       <section data-doc-section="variants" aria-labelledby="variants-title" class="doc-section doc-variants">
-        <h2 id="variants-title">Variants</h2>
+        <div class="doc-section-header">
+          <div class="doc-section-heading">
+            <span class="doc-section-marker" aria-hidden="true"></span>
+            <h2 id="variants-title">Variants</h2>
+          </div>
+          <span class="doc-section-module">[MODULE: VARIANTS]</span>
+        </div>
         {entry.variants.map((variant) => (
           <figure class="doc-variant" data-variant={variant.id}>
-            <figcaption class="doc-code-caption">
-              <span class="sm-code-tag">{variantLabel(variant.id)}</span>
-              {variant.description && <span>{variant.description}</span>}
-            </figcaption>
-            <div class="doc-preview" set:html={variant.html} />
-            <CodeBlock code={variant.html} />
+            <div class="doc-specimen" data-doc-specimen>
+              <div class="doc-specimen-bar">
+                <span class="sm-code-tag">{variantLabel(variant.id)}</span>
+                {variant.description && <span>{variant.description}</span>}
+              </div>
+              <div class="doc-preview" set:html={variant.html} />
+            </div>
+            <figure class="doc-code">
+              <figcaption class="doc-code-caption">
+                <span>HTML / Static</span>
+                <span class="sm-code-tag">{variantLabel(variant.id)}</span>
+              </figcaption>
+              <CodeBlock code={variant.html} />
+            </figure>
           </figure>
         ))}
       </section>

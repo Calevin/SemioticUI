@@ -1,5 +1,5 @@
 ---
-// Layout comun de la documentacion (005-RF-01 a 005-RF-04): enlace de salto, cabecera, Sidebar del sitio y main
+// Layout comun de la documentacion (005-RF-01 a 005-RF-04, 007-RF-01 a 007-RF-03)
 import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteNav from '../components/SiteNav.astro';
@@ -16,11 +16,15 @@ const { pageName, currentPath, description } = Astro.props;
 
 <BaseLayout title={`${pageName} // Semiotic UI`} description={description}>
   <a class="doc-skip-link" href="#main-content">Skip to content</a>
-  <SiteHeader />
-  <div class="sm-sidebar-layout doc-layout">
-    <SiteNav currentPath={currentPath} />
-    <main id="main-content" tabindex="-1" class="doc-main">
-      <slot />
-    </main>
+  <div class="doc-hazard-bar doc-hazard-bar--top" aria-hidden="true"></div>
+  <SiteHeader pageName={pageName} />
+  <div class="doc-shell">
+    <div class="sm-sidebar-layout doc-layout">
+      <SiteNav currentPath={currentPath} />
+      <main id="main-content" tabindex="-1" class="doc-main">
+        <slot />
+      </main>
+    </div>
   </div>
+  <footer class="doc-hazard-bar doc-hazard-bar--bottom" aria-hidden="true"></footer>
 </BaseLayout>

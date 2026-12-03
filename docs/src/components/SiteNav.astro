@@ -1,6 +1,7 @@
 ---
-// Sidebar de navegacion del sitio (005-RF-05 a 005-RF-09). Atributos de cada item en orden fijo:
-// class, href y aria-current, porque el verificador muta el HTML compilado contando con ese orden.
+// Sidebar de navegacion del sitio (005-RF-05 a 005-RF-09, 007-RF-04). Atributos de cada item en orden fijo:
+// class, href y aria-current, porque el verificador de la Spec 005 muta el HTML compilado contando con ese orden.
+import pkg from '../../../package.json';
 import { CATALOG, componentUrl } from '../catalog/index.js';
 
 interface Props {
@@ -18,6 +19,19 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
 ---
 
 <nav class="sm-sidebar" aria-label="Documentation" data-doc-nav>
+  <div class="doc-sidebar-identity" data-doc-identity>
+    <div class="doc-sidebar-emblem" aria-hidden="true">
+      <svg class="doc-sidebar-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="doc-emblem-accent" d="M10 80 L35 25 L48 55 L35 80 Z"></path>
+        <path class="doc-emblem-accent" d="M90 80 L65 25 L52 55 L65 80 Z"></path>
+        <path class="doc-emblem-core" d="M35 80 L50 48 L65 80 Z"></path>
+      </svg>
+    </div>
+    <div class="doc-sidebar-meta">
+      <span class="doc-sidebar-version">ARCHIVE_V{pkg.version}</span>
+      <span class="doc-sidebar-status">STATUS: OPERATIONAL</span>
+    </div>
+  </div>
   <div class="sm-sidebar-menu">
     <h2 class="sm-sidebar-label" id="nav-getting-started">Getting started</h2>
     <ul aria-labelledby="nav-getting-started">

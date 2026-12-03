@@ -1,5 +1,5 @@
 ---
-// Una ficha por componente del catalogo (005-RF-16 a 005-RF-23), generada en la compilacion
+// Una ficha por componente del catalogo (005-RF-16 a 005-RF-23, 007-RF-12), generada en la compilacion
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import ComponentPage from '../../components/ComponentPage.astro';
 import { CATALOG, componentUrl } from '../../catalog/index.js';
@@ -18,6 +18,7 @@ const hasAlertConsole = entry.piece === '<semiotic-alert>';
     {
       hasAlertConsole && (
         <div class="doc-controls" slot="controls">
+          <span class="doc-controls-label">DIAGNOSTIC_CONSOLE</span>
           <button id="restore-alerts" class="sm-btn sm-btn--primary sm-btn--sm" type="button">Restore Dismissed Alerts</button>
           <span id="event-log" class="sm-code-tag" aria-live="polite">EVENT LOG: IDLE</span>
         </div>

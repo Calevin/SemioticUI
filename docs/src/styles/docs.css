@@ -1,20 +1,21 @@
-/* Estilos propios del sitio de documentacion (Spec 005).
-   Solo tokens semanticos Tier 2 de la libreria: sin colores literales ni custom properties propias,
-   asi el tema oscuro se aplica sin reglas adicionales (005-CL-04). */
+/* Estilos propios del sitio de documentacion (Spec 005 + refactor visual Spec 007).
+   Consumo exclusivo de tokens semanticos Tier 2: cero colores hex literales, cero --sm-palette-* y cero bordes >= 4px. */
 
-/* Enlace de salto: fuera de la vista hasta recibir el foco (005-RF-03) */
+/* Enlace de salto: primer elemento enfocable, visible al recibir foco (005-RF-03, 007-RF-15) */
 .doc-skip-link {
   position: absolute;
   inset-block-start: var(--sm-space-2);
   inset-inline-start: var(--sm-space-2);
-  z-index: 10;
+  z-index: 20;
   padding: var(--sm-space-2) var(--sm-space-3);
   border: var(--sm-border-width) solid var(--sm-border-color);
   background-color: var(--sm-bg-inverse);
   color: var(--sm-text-inverse);
   font-family: var(--sm-font-mono);
   font-size: 0.875rem;
+  font-weight: 800;
   text-decoration: none;
+  text-transform: uppercase;
   transform: translateY(-300%);
 }
 
@@ -24,7 +25,29 @@
   outline-offset: var(--sm-focus-offset);
 }
 
-/* Cabecera del sitio */
+/* Bandas diagonales de peligro exclusivas del sitio de documentacion (007-RF-01) */
+.doc-hazard-bar {
+  width: 100%;
+  height: 0.75rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sm-color-warning-fg),
+    var(--sm-color-warning-fg) 14px,
+    var(--sm-color-warning) 14px,
+    var(--sm-color-warning) 28px
+  );
+}
+
+.doc-hazard-bar--top {
+  border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
+}
+
+.doc-hazard-bar--bottom {
+  margin-block-start: auto;
+  border-block-start: var(--sm-border-width-heavy) solid var(--sm-border-color);
+}
+
+/* Cabecera industrial del sitio (007-RF-03, 007-CL-03) */
 .doc-header {
   display: flex;
   flex-wrap: wrap;
@@ -33,8 +56,8 @@
   gap: var(--sm-space-3);
   padding: var(--sm-space-3) var(--sm-space-5);
   border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
-  background-color: var(--sm-bg-surface);
-  box-shadow: var(--sm-shadow-sm);
+  background-color: var(--sm-bg-panel);
+  color: var(--sm-text-primary);
 }
 
 .doc-header-title {
@@ -47,22 +70,107 @@
 .doc-brand {
   margin: 0;
   font-family: var(--sm-font-mono);
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.doc-header-location {
+  padding: var(--sm-space-1) var(--sm-space-3);
+  border: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface);
+  color: var(--sm-text-primary);
+  box-shadow: var(--sm-shadow-sm);
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-space-2);
+}
+
+/* Marco estructural centrado sobre el lienzo base (007-RF-02) */
+.doc-shell {
+  max-width: 90rem;
+  margin-inline: auto;
+  border-inline: var(--sm-border-width-heavy) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface-subtle);
+}
+
 /* Layout con sidebar: el apilado por debajo de 48rem lo resuelve .sm-sidebar-layout (005-CL-03) */
 .doc-layout {
-  max-width: 80rem;
-  margin-inline: auto;
   padding: var(--sm-space-5);
+}
+
+/* Bloque superior de identidad dentro del Sidebar del sitio (007-RF-04) */
+.doc-sidebar-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-space-3);
+  margin-block-start: calc(var(--sm-space-4) * -1);
+  padding: var(--sm-space-3) var(--sm-space-4);
+  border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface-subtle);
+  color: var(--sm-text-primary);
+}
+
+.doc-sidebar-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-inverse);
+}
+
+.doc-sidebar-svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.doc-emblem-accent {
+  fill: var(--sm-color-warning);
+}
+
+.doc-emblem-core {
+  fill: var(--sm-text-inverse);
+}
+
+.doc-sidebar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-1);
+  min-width: 0;
+  font-family: var(--sm-font-mono);
+  text-transform: uppercase;
+}
+
+.doc-sidebar-version {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--sm-text-primary);
+}
+
+.doc-sidebar-status {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--sm-text-secondary);
 }
 
 .doc-main {
   display: flex;
   flex-direction: column;
-  gap: var(--sm-space-5);
+  gap: var(--sm-space-6);
 }
 
 /* main recibe el foco del enlace de salto; el contorno queda para la navegacion con teclado */
@@ -84,43 +192,186 @@
   color: var(--sm-text-secondary);
 }
 
-/* Getting started */
-.doc-intro {
-  font-size: 1.0625rem;
-}
-
-.doc-channels,
-.doc-steps {
+/* Hero editorial de especificacion en Introduction (007-RF-05, 007-RF-06) */
+.doc-hero {
   display: flex;
   flex-direction: column;
   gap: var(--sm-space-4);
-  margin: 0;
-  padding-inline-start: var(--sm-space-5);
+  padding-block-end: var(--sm-space-5);
+  border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
 }
 
-.doc-steps > li {
+.doc-hero-tags {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--sm-space-2);
 }
 
-.doc-step-title {
-  font-family: var(--sm-font-mono);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-transform: uppercase;
+.doc-hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-5);
 }
 
-/* Ficha de componente */
-.doc-component,
-.doc-section {
+.doc-hero-copy {
   display: flex;
   flex-direction: column;
   gap: var(--sm-space-3);
 }
 
+.doc-hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.doc-intro {
+  font-size: 1.0625rem;
+}
+
+.doc-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--sm-space-3);
+}
+
+.doc-metric-card .sm-card-body {
+  gap: var(--sm-space-1);
+}
+
+.doc-metric-label {
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sm-text-secondary);
+}
+
+.doc-metric-value {
+  font-family: var(--sm-font-mono);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sm-text-primary);
+}
+
+.doc-metric-detail {
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sm-text-secondary);
+}
+
+/* Cabeceras editoriales de seccion (007-RF-07) */
+.doc-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-2);
+  padding-block-end: var(--sm-space-2);
+  border-block-end: var(--sm-border-width) solid var(--sm-border-color);
+}
+
+.doc-section-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-space-2);
+}
+
+.doc-section-marker {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  border: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-color-danger);
+}
+
+.doc-section-module {
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-text-secondary);
+}
+
+/* Canales y pasos de instalacion (007-RF-08) */
+.doc-channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-3);
+  margin: 0;
+  padding-inline-start: var(--sm-space-5);
+}
+
+.doc-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-3);
+  max-width: none;
+  padding: var(--sm-space-4);
+  border: var(--sm-border-width-heavy) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface);
+  color: var(--sm-text-primary);
+  box-shadow: var(--sm-shadow-md);
+}
+
+.doc-step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-space-3);
+  padding-block-end: var(--sm-space-2);
+  border-block-end: var(--sm-border-width) solid var(--sm-border-color);
+}
+
+.doc-step-title {
+  margin: 0;
+  font-family: var(--sm-font-mono);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Ficha de componente (007-RF-09 a 007-RF-12) */
+.doc-component,
+.doc-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-space-4);
+}
+
 .doc-component {
   gap: var(--sm-space-5);
+}
+
+.doc-component-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-3);
+  padding-block-end: var(--sm-space-3);
+  border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
 }
 
 .doc-description {
@@ -129,9 +380,31 @@
   gap: var(--sm-space-2);
 }
 
-.doc-section > h2 {
-  padding-block-end: var(--sm-space-2);
+/* Marco de especimen envolviendo exteriormente a .doc-preview (007-RF-10) */
+.doc-specimen {
+  display: flex;
+  flex-direction: column;
+  border: var(--sm-border-width-heavy) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface);
+  color: var(--sm-text-primary);
+  box-shadow: var(--sm-shadow-md);
+}
+
+.doc-specimen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-2);
+  padding: var(--sm-space-2) var(--sm-space-4);
   border-block-end: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-panel);
+  color: var(--sm-text-primary);
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .doc-preview {
@@ -140,9 +413,7 @@
   align-items: center;
   gap: var(--sm-space-3);
   padding: var(--sm-space-4);
-  border: var(--sm-border-width) solid var(--sm-border-color);
   background-color: var(--sm-bg-canvas);
-  box-shadow: var(--sm-shadow-sm);
 }
 
 .doc-preview > .sm-card {
@@ -155,11 +426,51 @@
   flex: 1 1 100%;
 }
 
-.doc-code,
+/* Consolas de codigo (007-RF-11, 007-CL-04) */
+.doc-code {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-surface);
+  color: var(--sm-text-primary);
+  box-shadow: var(--sm-shadow-sm);
+}
+
+.doc-code-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-space-2);
+  padding: var(--sm-space-2) var(--sm-space-3);
+  border-block-end: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-panel);
+  color: var(--sm-text-primary);
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.doc-pre {
+  margin: 0;
+  max-width: 100%;
+  padding: var(--sm-space-3) var(--sm-space-4);
+  overflow-x: auto;
+  background-color: var(--sm-bg-surface);
+  color: var(--sm-text-primary);
+  font-family: var(--sm-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  tab-size: 2;
+}
+
 .doc-variant {
   display: flex;
   flex-direction: column;
-  gap: var(--sm-space-2);
+  gap: var(--sm-space-3);
   margin: 0;
 }
 
@@ -169,35 +480,29 @@
   gap: var(--sm-space-5);
 }
 
-.doc-code-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sm-space-2);
-  color: var(--sm-text-secondary);
-  font-family: var(--sm-font-mono);
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-}
-
-.doc-pre {
-  margin: 0;
-  padding: var(--sm-space-3);
-  overflow-x: auto;
-  border: var(--sm-border-width) solid var(--sm-border-color);
-  background-color: var(--sm-bg-surface);
-  color: var(--sm-text-primary);
-  font-family: var(--sm-font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  tab-size: 2;
-}
-
-/* Controles de la ficha de alertas */
+/* Consola diagnostica de la ficha de alertas (007-RF-12) */
 .doc-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sm-space-3);
+  padding: var(--sm-space-3) var(--sm-space-4);
+  border: var(--sm-border-width) solid var(--sm-border-color);
+  background-color: var(--sm-bg-panel);
+  color: var(--sm-text-primary);
+  box-shadow: var(--sm-shadow-sm);
+}
+
+.doc-controls-label {
+  font-family: var(--sm-font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sm-text-secondary);
+}
+
+/* Pagina 404 (007-RF-13) */
+.doc-not-found {
+  max-width: 44rem;
 }
