@@ -29,6 +29,12 @@
       "verifier_hash": "969c112ea5fc7e1be9b0189527ec958d8099c4551cf8252083e781d674af85bb",
       "verified": true,
       "commit_hash": "28acdc7"
+    },
+    "006_refactor_visual_libreria": {
+      "spec_hash": "e2f48feda136eddc5ccaf30593d0a4bbb559e216e3c12421f614ae5f5d8cd855",
+      "verifier_hash": "ea641004e0223ca6b13d312775e3ac2914d90b37ae542b5ebca6dfc347dc0701",
+      "verified": true,
+      "commit_hash": "e9544bb"
     }
   }
 }

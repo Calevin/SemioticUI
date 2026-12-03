@@ -1,10 +1,11 @@
 @layer sm.components {
   .sm-card {
-    --_card-accent: var(--sm-border-color);
+    --_card-header-bg: var(--sm-bg-surface-subtle);
+    --_card-header-fg: var(--sm-text-primary);
 
     display: flex;
     flex-direction: column;
-    border: var(--sm-border-width) solid var(--sm-border-color);
+    border: var(--sm-border-width-heavy) solid var(--sm-border-color);
     border-radius: var(--sm-radius);
     background-color: var(--sm-bg-surface);
     color: var(--sm-text-primary);
@@ -19,16 +20,16 @@
     gap: var(--sm-space-2);
     padding-block: var(--sm-space-3);
     padding-inline: var(--sm-space-4);
-    border-block-end: var(--sm-border-width) solid var(--sm-border-color);
-    border-inline-start: 6px solid var(--_card-accent);
-    background-color: var(--sm-bg-surface-muted);
+    border-block-end: var(--sm-border-width-heavy) solid var(--sm-border-color);
+    background-color: var(--_card-header-bg);
+    color: var(--_card-header-fg);
   }
 
   .sm-card-title {
     margin: 0;
     font-family: var(--sm-font-mono);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -49,25 +50,29 @@
     gap: var(--sm-space-2);
     padding-block: var(--sm-space-3);
     padding-inline: var(--sm-space-4);
-    border-block-start: var(--sm-border-width) solid var(--sm-border-color);
-    background-color: var(--sm-bg-surface);
+    border-block-start: var(--sm-border-width-heavy) solid var(--sm-border-color);
+    background-color: var(--sm-bg-surface-subtle);
   }
 
-  /* Variantes de senalizacion industrial en cabecera */
+  /* Variantes de senalizacion industrial con cabecera rellena y contraste >= 4.5:1 */
   .sm-card--info {
-    --_card-accent: var(--sm-color-info);
+    --_card-header-bg: var(--sm-color-info);
+    --_card-header-fg: var(--sm-color-info-fg);
   }
 
   .sm-card--success {
-    --_card-accent: var(--sm-color-success);
+    --_card-header-bg: var(--sm-color-success);
+    --_card-header-fg: var(--sm-color-success-fg);
   }
 
   .sm-card--warning {
-    --_card-accent: var(--sm-color-warning);
+    --_card-header-bg: var(--sm-color-warning);
+    --_card-header-fg: var(--sm-color-warning-fg);
   }
 
   .sm-card--danger {
-    --_card-accent: var(--sm-color-danger);
+    --_card-header-bg: var(--sm-color-danger);
+    --_card-header-fg: var(--sm-color-danger-fg);
   }
 
   .sm-card--compact .sm-card-header,

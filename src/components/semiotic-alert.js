@@ -24,14 +24,15 @@ function getAlertTemplate() {
 
       @layer base {
         :host {
-          --_alert-bg: var(--sm-bg-surface, #f4f1ea);
-          --_alert-fg: var(--sm-text-primary, #111315);
-          --_alert-border: var(--sm-border-color, #111315);
-          --_alert-border-width: var(--sm-border-width, 2px);
-          --_alert-shadow: var(--sm-shadow-md, 4px 4px 0 0 #111315);
-          --_alert-accent: var(--sm-color-info, #0f6cbd);
+          --_alert-bg: var(--sm-bg-surface, #ffffff);
+          --_alert-fg: var(--sm-text-primary, #111111);
+          --_alert-border: var(--sm-border-color, #111111);
+          --_alert-border-width: var(--sm-border-width-heavy, 3px);
+          --_alert-control-border-width: var(--sm-border-width, 2px);
+          --_alert-shadow: var(--sm-shadow-md, 4px 4px 0 0 #111111);
+          --_alert-accent: var(--sm-color-info, #2563eb);
           --_alert-accent-surface: var(--sm-color-info-surface, #dbeafe);
-          --_alert-accent-fg: #f4f1ea;
+          --_alert-accent-fg: var(--sm-color-info-fg, #ffffff);
           --_alert-font-mono: var(--sm-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
           --_alert-font-sans: var(--sm-font-sans, system-ui, sans-serif);
 
@@ -67,12 +68,12 @@ function getAlertTemplate() {
           display: inline-flex;
           align-items: center;
           padding: 0.125rem 0.5rem;
-          border: var(--_alert-border-width) solid var(--_alert-border);
+          border: var(--_alert-control-border-width) solid var(--_alert-border);
           background-color: var(--_alert-accent);
           color: var(--_alert-accent-fg);
           font-family: var(--_alert-font-mono);
           font-size: 0.75rem;
-          font-weight: 700;
+          font-weight: 800;
           letter-spacing: 0.08em;
           line-height: 1.25;
           text-transform: uppercase;
@@ -95,7 +96,7 @@ function getAlertTemplate() {
           color: var(--_alert-fg);
           font-family: var(--_alert-font-mono);
           font-size: 0.75rem;
-          font-weight: 700;
+          font-weight: 800;
           letter-spacing: 0.06em;
           text-transform: uppercase;
         }
@@ -104,7 +105,7 @@ function getAlertTemplate() {
           margin: 0;
           font-family: var(--_alert-font-mono);
           font-size: 0.9375rem;
-          font-weight: 700;
+          font-weight: 800;
           letter-spacing: 0.04em;
           text-transform: uppercase;
         }
@@ -124,14 +125,14 @@ function getAlertTemplate() {
           min-width: 2rem;
           min-height: 2rem;
           padding: 0.25rem 0.5rem;
-          border: var(--_alert-border-width) solid var(--_alert-border);
+          border: var(--_alert-control-border-width) solid var(--_alert-border);
           border-radius: var(--sm-radius, 0px);
           background-color: var(--_alert-accent-surface);
           color: inherit;
           font: inherit;
           font-family: var(--_alert-font-mono);
           font-size: 0.75rem;
-          font-weight: 700;
+          font-weight: 800;
           letter-spacing: 0.06em;
           text-transform: uppercase;
           cursor: pointer;
@@ -143,7 +144,7 @@ function getAlertTemplate() {
         }
 
         .close-btn:focus-visible {
-          outline: var(--sm-focus-width, 3px) solid var(--sm-focus-color, #0f6cbd);
+          outline: var(--sm-focus-width, 3px) solid var(--sm-focus-color, #2563eb);
           outline-offset: var(--sm-focus-offset, 2px);
         }
 
@@ -163,21 +164,21 @@ function getAlertTemplate() {
 
       @layer variants {
         :host([variant='success']) {
-          --_alert-accent: var(--sm-color-success, #1f8a4c);
+          --_alert-accent: var(--sm-color-success, #15803d);
           --_alert-accent-surface: var(--sm-color-success-surface, #dcfce7);
-          --_alert-accent-fg: #f4f1ea;
+          --_alert-accent-fg: var(--sm-color-success-fg, #ffffff);
         }
 
         :host([variant='warning']) {
-          --_alert-accent: var(--sm-color-warning, #f5b700);
+          --_alert-accent: var(--sm-color-warning, #f59e0b);
           --_alert-accent-surface: var(--sm-color-warning-surface, #fef3c7);
-          --_alert-accent-fg: #111315;
+          --_alert-accent-fg: var(--sm-color-warning-fg, #111111);
         }
 
         :host([variant='danger']) {
-          --_alert-accent: var(--sm-color-danger, #d62828);
+          --_alert-accent: var(--sm-color-danger, #dc2626);
           --_alert-accent-surface: var(--sm-color-danger-surface, #fde2e2);
-          --_alert-accent-fg: #f4f1ea;
+          --_alert-accent-fg: var(--sm-color-danger-fg, #ffffff);
         }
       }
     </style>

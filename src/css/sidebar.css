@@ -1,6 +1,6 @@
-/* Sidebar de navegacion lateral CSS-first (Spec 004): sin estado, sin JavaScript y sin tokens propios */
+/* Sidebar de navegacion lateral CSS-first (Spec 004 + refactor visual Spec 006): sin estado ni JavaScript */
 @layer sm.components {
-  /* Contenedor de navegacion: columna de grupos sobre superficie clara */
+  /* Contenedor de navegacion: columna de grupos sobre superficie de panel estructural */
   .sm-sidebar {
     display: flex;
     flex-direction: column;
@@ -9,7 +9,7 @@
     padding-block: var(--sm-space-4);
     border: var(--sm-border-width-heavy) solid var(--sm-border-color);
     border-radius: var(--sm-radius);
-    background-color: var(--sm-bg-surface);
+    background-color: var(--sm-bg-panel);
     color: var(--sm-text-primary);
     box-shadow: var(--sm-shadow-md);
   }
@@ -36,22 +36,27 @@
     color: var(--sm-text-secondary);
     font-family: var(--sm-font-mono);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
 
-  /* Item enlazable: ocupa todo el ancho y reserva la franja lateral para no saltar al activarse */
+  /* Item enlazable: ocupa todo el ancho, con divisor solido y franja lateral reservada */
   .sm-sidebar-item {
     display: block;
     padding-block: var(--sm-space-2);
     padding-inline: var(--sm-space-4);
+    border-block-end: var(--sm-border-width) solid var(--sm-border-color);
     border-inline-start: 6px solid transparent;
-    background-color: var(--sm-bg-surface);
+    background-color: var(--sm-bg-panel);
     color: var(--sm-text-primary);
-    font-size: 0.9375rem;
+    font-family: var(--sm-font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-decoration: none;
+    text-transform: uppercase;
     overflow-wrap: anywhere;
     transition:
       background-color var(--sm-transition-fast),

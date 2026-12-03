@@ -39,7 +39,7 @@ Principios rectores:
 
 El sistema tiene **dos niveles de tokens**:
 
-- **Tier 1 — Paleta literal (`--sm-palette-*`):** los valores crudos. Solo se usan para definir el Tier 2 o un tema propio. Los componentes no los consumen (salvo el texto sobre fondos de estado documentado en la sección 7.2).
+- **Tier 1 — Paleta literal (`--sm-palette-*`):** los valores crudos. Solo se usan para definir el Tier 2 o un tema propio. Los componentes nunca los consumen directamente.
 - **Tier 2 — Tokens semánticos (`--sm-bg-*`, `--sm-text-*`, `--sm-color-*`, `--sm-border-color`):** lo único que deben consumir los componentes y layouts. El tema oscuro redefine exclusivamente este nivel.
 
 ### 2.1 Paleta literal (Tier 1)
@@ -48,25 +48,29 @@ La paleta no cambia entre temas.
 
 | Token | Valor claro | Rol inspirador |
 | :--- | :--- | :--- |
-| `--sm-palette-ivory-50` | `#f4f1ea` | Papel técnico, superficie clara |
-| `--sm-palette-ivory-100` | `#e8e2d3` | Lienzo claro |
-| `--sm-palette-ivory-200` | `#d5cdba` | Superficie atenuada |
-| `--sm-palette-carbon-950` | `#111315` | Tinta, bordes, sombras |
-| `--sm-palette-carbon-900` | `#1b1e22` | Superficie oscura |
-| `--sm-palette-carbon-800` | `#262b30` | Superficie oscura atenuada |
+| `--sm-palette-ivory-0` | `#fff` | Papel blanco técnico, superficie principal de tarjeta y botón |
+| `--sm-palette-ivory-25` | `#faf8f5` | Banda secundaria clara (cabecera/pie de tarjeta, etiquetas) |
+| `--sm-palette-ivory-50` | `#f4efe6` | Panel estructural claro (Sidebar) |
+| `--sm-palette-ivory-100` | `#ece7de` | Lienzo claro industrial |
+| `--sm-palette-ivory-200` | `#e4ddd0` | Superficie atenuada / hover |
+| `--sm-palette-carbon-950` | `#111` | Tinta, bordes, sombras, lienzo oscuro |
+| `--sm-palette-carbon-900` | `#181a1d` | Panel estructural oscuro |
+| `--sm-palette-carbon-850` | `#202429` | Superficie principal oscura |
+| `--sm-palette-carbon-800` | `#282d34` | Banda secundaria oscura |
+| `--sm-palette-carbon-750` | `#323842` | Superficie oscura atenuada / hover |
 | `--sm-palette-carbon-700` | `#3d444d` | Texto secundario claro |
 | `--sm-palette-carbon-500` | `#69727d` | Texto atenuado |
-| `--sm-palette-amber-400` | `#f5b700` | Precaución industrial |
-| `--sm-palette-amber-500` | `#d99b00` | Precaución, hover |
+| `--sm-palette-amber-400` | `#f59e0b` | Precaución industrial |
+| `--sm-palette-amber-500` | `#d97706` | Precaución, hover |
 | `--sm-palette-amber-100` | `#fef3c7` | Precaución, superficie tenue |
-| `--sm-palette-red-500` | `#d62828` | Emergencia |
-| `--sm-palette-red-600` | `#b01c1c` | Emergencia, hover |
+| `--sm-palette-red-500` | `#dc2626` | Emergencia |
+| `--sm-palette-red-600` | `#991b1b` | Emergencia, hover |
 | `--sm-palette-red-100` | `#fde2e2` | Emergencia, superficie tenue |
-| `--sm-palette-green-500` | `#1f8a4c` | Sistema nominal |
-| `--sm-palette-green-600` | `#166a39` | Sistema nominal, hover |
+| `--sm-palette-green-500` | `#15803d` | Sistema nominal |
+| `--sm-palette-green-600` | `#166534` | Sistema nominal, hover |
 | `--sm-palette-green-100` | `#dcfce7` | Sistema nominal, superficie tenue |
-| `--sm-palette-cyan-500` | `#0f6cbd` | Telemetría |
-| `--sm-palette-cyan-600` | `#0a5291` | Telemetría, hover |
+| `--sm-palette-cyan-500` | `#2563eb` | Telemetría (azul técnico) |
+| `--sm-palette-cyan-600` | `#1d4ed8` | Telemetría, hover |
 | `--sm-palette-cyan-100` | `#dbeafe` | Telemetría, superficie tenue |
 
 ### 2.2 Superficies, texto y bordes (Tier 2)
@@ -74,18 +78,20 @@ La paleta no cambia entre temas.
 | Token | Valor claro | Valor oscuro | Uso |
 | :--- | :--- | :--- | :--- |
 | `--sm-bg-canvas` | `var(--sm-palette-ivory-100)` | `var(--sm-palette-carbon-950)` | Fondo de la página (`body`) |
-| `--sm-bg-surface` | `var(--sm-palette-ivory-50)` | `var(--sm-palette-carbon-900)` | Paneles, tarjetas, botón por defecto |
-| `--sm-bg-surface-muted` | `var(--sm-palette-ivory-200)` | `var(--sm-palette-carbon-800)` | Cabeceras de panel, etiquetas, zonas hundidas |
-| `--sm-bg-inverse` | `var(--sm-palette-carbon-950)` | `var(--sm-palette-ivory-50)` | Bloques invertidos, botón primario |
+| `--sm-bg-panel` | `var(--sm-palette-ivory-50)` | `var(--sm-palette-carbon-900)` | Paneles estructurales, Sidebar |
+| `--sm-bg-surface-subtle` | `var(--sm-palette-ivory-25)` | `var(--sm-palette-carbon-800)` | Bandas secundarias: cabecera/pie por defecto de tarjetas y etiquetas técnicas |
+| `--sm-bg-surface` | `var(--sm-palette-ivory-0)` | `var(--sm-palette-carbon-850)` | Superficie principal: tarjetas, alertas, botón por defecto |
+| `--sm-bg-surface-muted` | `var(--sm-palette-ivory-200)` | `var(--sm-palette-carbon-750)` | Zonas atenuadas, hover de Sidebar y botón fantasma |
+| `--sm-bg-inverse` | `var(--sm-palette-carbon-950)` | `var(--sm-palette-ivory-50)` | Bloques invertidos, botón primario, item activo del Sidebar |
 | `--sm-text-primary` | `var(--sm-palette-carbon-950)` | `var(--sm-palette-ivory-50)` | Texto principal |
 | `--sm-text-secondary` | `var(--sm-palette-carbon-700)` | `var(--sm-palette-ivory-200)` | Texto de apoyo, subtítulos |
 | `--sm-text-muted` | `var(--sm-palette-carbon-500)` | `#9aa3ae` | Metadatos, texto de baja prioridad |
-| `--sm-text-inverse` | `var(--sm-palette-ivory-50)` | `var(--sm-palette-carbon-950)` | Texto sobre `--sm-bg-inverse` |
+| `--sm-text-inverse` | `var(--sm-palette-ivory-0)` | `var(--sm-palette-carbon-950)` | Texto sobre `--sm-bg-inverse` |
 | `--sm-border-color` | `var(--sm-palette-carbon-950)` | `var(--sm-palette-ivory-100)` | **Todos** los bordes y **todas** las sombras |
 
 ### 2.3 Colores de estado
 
-Cada estado tiene tres tokens: base, `-hover` y `-surface` (fondo tenue). Los valores base y `-hover` no cambian entre temas; los `-surface` se oscurecen en el tema oscuro.
+Cada estado tiene cuatro tokens: base, `-hover`, `-surface` (fondo tenue) y `-fg` (texto de alto contraste `>= 4.5:1` sobre el color base). Los valores base, `-hover` y `-fg` no cambian entre temas; los `-surface` se oscurecen en el tema oscuro.
 
 | Estado | Significado | Etiqueta canónica |
 | :--- | :--- | :--- |
@@ -99,15 +105,19 @@ Cada estado tiene tres tokens: base, `-hover` y `-surface` (fondo tenue). Los va
 | `--sm-color-info` | `var(--sm-palette-cyan-500)` | | Base de `info` |
 | `--sm-color-info-hover` | `var(--sm-palette-cyan-600)` | | Hover de `info` |
 | `--sm-color-info-surface` | `var(--sm-palette-cyan-100)` | `#132a42` | Fondo tenue de `info` |
+| `--sm-color-info-fg` | `var(--sm-palette-ivory-0)` | | Texto sobre `--sm-color-info` |
 | `--sm-color-success` | `var(--sm-palette-green-500)` | | Base de `success` |
 | `--sm-color-success-hover` | `var(--sm-palette-green-600)` | | Hover de `success` |
 | `--sm-color-success-surface` | `var(--sm-palette-green-100)` | `#122d1f` | Fondo tenue de `success` |
+| `--sm-color-success-fg` | `var(--sm-palette-ivory-0)` | | Texto sobre `--sm-color-success` |
 | `--sm-color-warning` | `var(--sm-palette-amber-400)` | | Base de `warning` |
 | `--sm-color-warning-hover` | `var(--sm-palette-amber-500)` | | Hover de `warning` |
 | `--sm-color-warning-surface` | `var(--sm-palette-amber-100)` | `#332708` | Fondo tenue de `warning` |
+| `--sm-color-warning-fg` | `var(--sm-palette-carbon-950)` | | Texto sobre `--sm-color-warning` |
 | `--sm-color-danger` | `var(--sm-palette-red-500)` | | Base de `danger` |
 | `--sm-color-danger-hover` | `var(--sm-palette-red-600)` | | Hover de `danger` |
 | `--sm-color-danger-surface` | `var(--sm-palette-red-100)` | `#3b1315` | Fondo tenue de `danger` |
+| `--sm-color-danger-fg` | `var(--sm-palette-ivory-0)` | | Texto sobre `--sm-color-danger` |
 
 ### 2.4 Reglas de uso del color
 
@@ -272,7 +282,7 @@ Funciona sobre `<button>`, `<a>` e `<input type="submit">` / `<input type="butto
 | :--- | :--- | :--- |
 | `.sm-btn` | Superficie clara, texto principal | Base obligatoria; sola, es la acción secundaria |
 | `.sm-btn--primary` | Bloque invertido (`--sm-bg-inverse`) | Acción principal; una por vista o grupo |
-| `.sm-btn--info` | Cian, texto claro | Acción de consulta o sincronización |
+| `.sm-btn--info` | Azul técnico, texto claro | Acción de consulta o sincronización |
 | `.sm-btn--success` | Verde, texto claro | Confirmar una operación nominal |
 | `.sm-btn--warning` | Ámbar, texto carbón | Acción que requiere precaución |
 | `.sm-btn--danger` | Rojo, texto claro | Acción destructiva o irreversible |
@@ -305,19 +315,19 @@ Contenedor estructural en columna con cabecera, cuerpo y pie opcionales.
 
 | Clase | Descripción |
 | :--- | :--- |
-| `.sm-card` | Contenedor con borde estándar y `--sm-shadow-md` |
-| `.sm-card-header` | Banda `--sm-bg-surface-muted` con franja de acento izquierda de `6px` y borde inferior |
-| `.sm-card-title` | Título en monoespaciada mayúscula (`0.9375rem`) |
+| `.sm-card` | Contenedor con borde pesado (`--sm-border-width-heavy`) y `--sm-shadow-md` |
+| `.sm-card-header` | Banda `--sm-bg-surface-subtle` por defecto con borde inferior pesado; las variantes semánticas rellenan la cabecera |
+| `.sm-card-title` | Título en monoespaciada mayúscula (`0.9375rem`, peso `800`) |
 | `.sm-card-body` | Contenido en columna, separado por `--sm-space-3` |
-| `.sm-card-footer` | Acciones alineadas a la derecha, borde superior |
-| `.sm-card--info` | Franja de acento cian |
-| `.sm-card--success` | Franja de acento verde |
-| `.sm-card--warning` | Franja de acento ámbar |
-| `.sm-card--danger` | Franja de acento roja |
-| `.sm-card--compact` | Reduce los rellenos internos |
+| `.sm-card-footer` | Banda `--sm-bg-surface-subtle`, acciones alineadas a la derecha, borde superior pesado |
+| `.sm-card--info` | Cabecera rellena azul técnico (`--sm-color-info` / `--sm-color-info-fg`) |
+| `.sm-card--success` | Cabecera rellena verde (`--sm-color-success` / `--sm-color-success-fg`) |
+| `.sm-card--warning` | Cabecera rellena ámbar (`--sm-color-warning` / `--sm-color-warning-fg`) |
+| `.sm-card--danger` | Cabecera rellena roja (`--sm-color-danger` / `--sm-color-danger-fg`) |
+| `.sm-card--compact` | Reduce los rellenos internos conservando borde y sombra |
 
 - Patrón de cabecera: título a la izquierda, `.sm-code-tag` a la derecha.
-- La variante de estado solo tiñe la franja de acento; el cuerpo sigue siendo neutro. No pintes el fondo entero de la tarjeta con un color de estado.
+- La variante de estado rellena únicamente la cabecera con alto contraste (`>= 4.5:1`); el cuerpo sigue siendo neutro sobre `--sm-bg-surface`. No pintes el cuerpo entero de la tarjeta con un color de estado.
 
 ### 7.4 Alerta — `<semiotic-alert>`
 
